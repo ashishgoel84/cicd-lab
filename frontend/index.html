@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CI/CD Lab</title>
+<h1>CI/CD Lab v1</h1>
+<p id="out">Loading...</p>
+<script>
+  fetch('/api/visits')
+    .then(r => r.json())
+    .then(d => out.textContent = d.error || 'Visits: ' + d.visits)
+    .catch(() => out.textContent = 'API not reachable');
+</script>
